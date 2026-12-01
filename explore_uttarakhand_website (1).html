@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Uttarakhand - discover beautiful tourist places, culture and travel information.">
+  <title>Explore Uttarakhand | The Land of Gods</title>
+  <style>
+    :root { --green:#0c6b55; --dark:#12352e; --gold:#f4b942; --cream:#f7faf7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Arial, Helvetica, sans-serif; color:#20312c; background:var(--cream); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .topbar { background:var(--dark); color:#fff; text-align:center; padding:7px 15px; font-size:13px; }
+    header { position:sticky; top:0; z-index:10; background:#fff; box-shadow:0 3px 15px #00000012; }
+    nav { max-width:1150px; margin:auto; padding:14px 22px; display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .brand { font-weight:800; color:var(--green); font-size:21px; letter-spacing:.3px; }
+    .brand span { color:var(--gold); }
+    .navlinks { display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+    .navlinks a { font-size:14px; font-weight:700; }
+    .navlinks a:hover { color:var(--green); }
+    .menu { display:none; border:0; background:var(--green); color:white; padding:8px 12px; border-radius:8px; }
+    .hero { min-height:510px; display:grid; place-items:center; text-align:center; color:#fff; padding:70px 20px;
+      background:linear-gradient(#071d19a8,#071d195c),url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    .hero-content { max-width:780px; }
+    .eyebrow { color:#ffe3a0; text-transform:uppercase; letter-spacing:3px; font-size:13px; font-weight:700; }
+    h1 { font-size:clamp(38px,7vw,68px); line-height:1.08; margin:15px 0; }
+    .hero p { font-size:18px; max-width:650px; margin:0 auto 26px; }
+    .btn { display:inline-block; border:0; border-radius:30px; padding:12px 23px; background:var(--gold); color:#24352f; font-weight:800; cursor:pointer; }
+    .btn:hover { transform:translateY(-2px); filter:brightness(1.04); }
+    section { max-width:1150px; margin:auto; padding:68px 22px; }
+    .section-head { text-align:center; margin-bottom:30px; }
+    .section-head small { color:var(--green); text-transform:uppercase; letter-spacing:2px; font-weight:800; }
+    h2 { color:var(--dark); font-size:clamp(27px,4vw,38px); margin:7px 0; }
+    .section-head p { color:#64736d; }
+    .intro { display:grid; grid-template-columns:1.1fr .9fr; gap:35px; align-items:center; }
+    .intro img { width:100%; height:310px; object-fit:cover; border-radius:18px; box-shadow:0 12px 30px #173d3020; }
+    .intro p { margin:12px 0; color:#53645d; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px; }
+    .stat { background:#e8f3ed; border-radius:12px; padding:14px; text-align:center; }
+    .stat strong { display:block; color:var(--green); font-size:21px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 7px 22px #163c3012; transition:.2s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 13px 28px #163c3020; }
+    .card img { width:100%; height:205px; object-fit:cover; display:block; }
+    .card-body { padding:18px; }
+    .card h3 { color:var(--dark); margin-bottom:6px; }
+    .card p { color:#65736d; font-size:14px; min-height:66px; }
+    .tag { display:inline-block; margin-top:12px; background:#e8f3ed; color:var(--green); border-radius:20px; padding:4px 10px; font-size:12px; font-weight:700; }
+    .culture { background:#eaf3ed; max-width:none; }
+    .culture-inner { max-width:1106px; margin:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .culture-box { background:#fff; padding:22px; border-radius:14px; }
+    .culture-box .emoji { font-size:30px; }
+    .culture-box h3 { color:var(--dark); margin:7px 0; }
+    .travel { background:var(--dark); color:#fff; max-width:none; text-align:center; }
+    .travel h2 { color:#fff; }
+    .travel p { color:#d5e3dc; max-width:700px; margin:10px auto 20px; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+    .contact-card { background:#fff; border-radius:16px; padding:25px; box-shadow:0 7px 22px #163c3010; }
+    input, textarea { width:100%; padding:12px; margin:8px 0 14px; border:1px solid #d6e0da; border-radius:9px; font:inherit; }
+    textarea { min-height:110px; resize:vertical; }
+    footer { background:#0a2822; color:#d9e7df; text-align:center; padding:25px 15px; font-size:14px; }
+    footer strong { color:#fff; }
+    #formMessage { color:var(--green); font-weight:700; }
+    @media(max-width:800px) {
+      .menu { display:block; }
+      .navlinks { display:none; position:absolute; top:62px; left:0; right:0; background:white; padding:18px 24px; flex-direction:column; align-items:flex-start; box-shadow:0 8px 15px #00000012; }
+      .navlinks.open { display:flex; }
+      .intro, .contact-grid { grid-template-columns:1fr; }
+      .cards { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:540px) {
+      .cards, .culture-inner { grid-template-columns:1fr; }
+      .hero { min-height:460px; }
+      .hero p { font-size:16px; }
+      .stats { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Discover the mountains • Explore nature • Experience Uttarakhand</div>
+  <header>
+    <nav>
+      <a class="brand" href="#home">EXPLORE <span>UK</span> 🏔️</a>
+      <button class="menu" id="menuButton" aria-label="Open navigation">☰ Menu</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#places">Tourist Places</a><a href="#culture">Culture</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Welcome to Devbhoomi</div>
+        <h1>Explore the Beauty of Uttarakhand</h1>
+        <p>Discover peaceful lakes, mighty Himalayan peaks, ancient temples, green forests and unforgettable journeys.</p>
+        <a class="btn" href="#places">Explore Destinations ↓</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="intro">
+        <div>
+          <div class="section-head" style="text-align:left;margin-bottom:12px">
+            <small>About the state</small>
+            <h2>The Land of Gods</h2>
+          </div>
+          <p>Uttarakhand is a beautiful state in northern India, known for the Himalayas, sacred rivers, peaceful hill towns, wildlife and rich traditions. It is a wonderful destination for nature lovers, pilgrims and adventure seekers.</p>
+          <p><strong>Hindi:</strong> उत्तराखंड भारत का एक सुंदर हिमालयी राज्य है। यह अपने पहाड़ों, मंदिरों, नदियों, जंगलों और समृद्ध संस्कृति के लिए प्रसिद्ध है।</p>
+          <div class="stats">
+            <div class="stat"><strong>13</strong>Districts</div>
+            <div class="stat"><strong>2000</strong>Formed in</div>
+            <div class="stat"><strong>Hindi</strong>Main language</div>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1000&q=85" alt="Himalayan mountains in Uttarakhand">
+      </div>
+    </section>
+
+    <section id="places">
+      <div class="section-head">
+        <small>Discover amazing places</small>
+        <h2>Popular Tourist Destinations</h2>
+        <p>Some famous places to add to your Uttarakhand travel list.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80" alt="Kedarnath and Himalayan mountains">
+          <div class="card-body"><h3>Kedarnath</h3><p>A famous Himalayan pilgrimage destination surrounded by spectacular mountain scenery.</p><span class="tag">Spiritual Tourism</span></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=900&q=80" alt="Nainital lake">
+          <div class="card-body"><h3>Nainital</h3><p>A charming hill station famous for Naini Lake, boating and beautiful mountain views.</p><span class="tag">Lake & Hills</span></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" alt="Mussoorie mountain town">
+          <div class="card-body"><h3>Mussoorie</h3><p>Known as the Queen of Hills, with scenic viewpoints, waterfalls and pleasant walks.</p><span class="tag">Hill Station</span></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Snow covered Himalayan peaks">
+          <div class="card-body"><h3>Valley of Flowers</h3><p>A Himalayan national park known for alpine flowers and breathtaking natural beauty.</p><span class="tag">Nature</span></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Green forest">
+          <div class="card-body"><h3>Jim Corbett National Park</h3><p>A renowned wildlife destination with forests, rivers and rich biodiversity.</p><span class="tag">Wildlife</span></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Mountain valley landscape">
+          <div class="card-body"><h3>Auli</h3><p>A mountain destination famous for snowy slopes, Himalayan views and outdoor activities.</p><span class="tag">Adventure</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="culture" id="culture">
+      <div class="section-head">
+        <small>Tradition & lifestyle</small><h2>Culture of Uttarakhand</h2>
+        <p>A glimpse of the state's traditions and local life.</p>
+      </div>
+      <div class="culture-inner">
+        <div class="culture-box"><div class="emoji">🎶</div><h3>Folk Music & Dance</h3><p>Traditional forms include Chholiya, Jhora and regional folk songs.</p></div>
+        <div class="culture-box"><div class="emoji">🍲</div><h3>Local Food</h3><p>Enjoy regional dishes such as kafuli, aloo ke gutke, bhatt ki churkani and mandua roti.</p></div>
+        <div class="culture-box"><div class="emoji">🏞️</div><h3>Natural Heritage</h3><p>The state is known for Himalayan landscapes, rivers, forests and biodiversity.</p></div>
+      </div>
+    </section>
+
+    <section class="travel">
+      <h2>Plan a Responsible Trip</h2>
+      <p>Check weather, road conditions, permits and official travel advisories before you leave. Respect local culture and keep the mountains clean.</p>
+      <a class="btn" href="https://uttarakhandtourism.gov.in/" target="_blank" rel="noopener">Official Uttarakhand Tourism Website ↗</a>
+    </section>
+
+    <section id="contact">
+      <div class="section-head"><small>Get in touch</small><h2>Contact Us</h2><p>Demo contact section for this college project.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Explore Uttarakhand</h3>
+          <p>Tourism Project Website</p>
+          <p style="margin-top:12px">📍 Uttarakhand, India</p>
+          <p>🌐 Learn about destinations, culture and travel.</p>
+          <p style="margin-top:12px;color:#68776f;font-size:13px">This is a student demonstration website. It is not an official government website.</p>
+        </div>
+        <form class="contact-card" id="contactForm">
+          <h3>Send a Message</h3>
+          <label for="visitorName">Your Name</label>
+          <input id="visitorName" type="text" placeholder="Enter your name" required>
+          <label for="visitorEmail">Email</label>
+          <input id="visitorEmail" type="email" placeholder="Enter your email" required>
+          <label for="visitorMessage">Message</label>
+          <textarea id="visitorMessage" placeholder="Write your message" required></textarea>
+          <button class="btn" type="submit">Submit</button>
+          <p id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <strong>Explore Uttarakhand</strong> | College Minor/Major Project Demo</p>
+    <p>Designed using HTML, CSS & JavaScript</p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('formMessage').textContent =
+        'Thank you! This demo form is working on the page, but it does not send data to a server.';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
